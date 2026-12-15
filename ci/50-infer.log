@@ -1,0 +1,81 @@
+Fetching 22 files:   0%|          | 0/22 [00:00<?, ?it/s]Fetching 22 files:  36%|███▋      | 8/22 [00:00<00:00, 23.21it/s]Fetching 22 files:  73%|███████▎  | 16/22 [00:00<00:00, 16.42it/s]Fetching 22 files:  86%|████████▋ | 19/22 [00:20<00:03,  1.06s/it]Fetching 22 files:  91%|█████████ | 20/22 [00:49<00:04,  2.48s/it]Fetching 22 files:  95%|█████████▌| 21/22 [01:50<00:05,  5.27s/it]Fetching 22 files: 100%|██████████| 22/22 [02:43<00:00,  7.44s/it]Fetching 22 files: 100%|██████████| 22/22 [02:43<00:00,  7.44s/it]
+>> Downloading w2v-bert-2.0 to app/checkpoints_2/hf_cache/w2v-bert-2.0...
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  6.83it/s]Fetching 6 files:  50%|█████     | 3/6 [00:00<00:00, 12.05it/s]Fetching 6 files:  67%|██████▋   | 4/6 [00:13<00:06,  3.38s/it]Fetching 6 files:  83%|████████▎ | 5/6 [00:35<00:07,  7.14s/it]Fetching 6 files: 100%|██████████| 6/6 [00:39<00:00,  6.66s/it]Fetching 6 files: 100%|██████████| 6/6 [00:39<00:00,  6.66s/it]
+GPT2InferenceModel has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+>> Downloading MaskGCT semantic codec to app/checkpoints_2/hf_cache/semantic_codec_model.safetensors...
+>> Downloading CAMPPlus to app/checkpoints_2/hf_cache/campplus_cn_common.bin...
+>> Downloading BigVGAN to app/checkpoints_2/hf_cache/bigvgan...
+>> All auxiliary models ready.
+>> QwenEmotion not loaded (use_qwen_emo=False)
+>> GPT weights restored from: app/checkpoints_2/gpt.pth
+>> semantic_codec weights restored from: app/checkpoints_2/hf_cache/semantic_codec_model.safetensors
+cfm loaded
+length_regulator loaded
+gpt_layer loaded
+>> s2mel weights restored from: app/checkpoints_2/s2mel.pth
+>> campplus_model weights restored from: app/checkpoints_2/hf_cache/campplus_cn_common.bin
+Loading config.json from local directory
+Loading weights from local directory
+Removing weight norm...
+>> bigvgan weights restored from: app/checkpoints_2/hf_cache/bigvgan
+>> TextNormalizer loaded
+>> bpe model loaded from: app/checkpoints_2/bpe.model
+>> starting inference...
+# 真实推理
+- model download: 164s
+- model load: 141s, device=mps
+- ERROR: FileNotFoundError: [Errno 2] No such file or directory: 'app/examples/voice_01.wav'
+```
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/librosa/core/audio.py", line 176, in load
+    y, sr_native = __soundfile_load(path, offset, duration, dtype)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/librosa/core/audio.py", line 209, in __soundfile_load
+    context = sf.SoundFile(path)
+              ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/soundfile.py", line 708, in __init__
+    self._file = self._open(file, mode_int, closefd)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/soundfile.py", line 1296, in _open
+    raise LibsndfileError(err, prefix=f"Error opening {self.name!r}: ")
+soundfile.LibsndfileError: Error opening 'app/examples/voice_01.wav': System error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/runner/work/indextts-mac-check/indextts-mac-check/test_mac.py", line 69, in <module>
+    tts.infer(
+  File "/Users/runner/work/indextts-mac-check/indextts-mac-check/app/indextts/infer_v2.py", line 386, in infer
+    return list(self.infer_generator(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/indextts-mac-check/indextts-mac-check/app/indextts/infer_v2.py", line 454, in infer_generator
+    audio,sr = self._load_and_cut_audio(spk_audio_prompt,15,verbose)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/indextts-mac-check/indextts-mac-check/app/indextts/infer_v2.py", line 342, in _load_and_cut_audio
+    audio, sr = librosa.load(audio_path)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/librosa/core/audio.py", line 184, in load
+    y, sr_native = __audioread_load(path, offset, duration, dtype)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/decorator/__init__.py", line 340, in sync_fun
+    return caller(func, *(extras + args), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/librosa/util/decorators.py", line 63, in __wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/librosa/core/audio.py", line 240, in __audioread_load
+    reader = audioread.audio_open(path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/audioread/__init__.py", line 126, in audio_open
+    return BackendClass(path)
+           ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/audioread/rawread.py", line 59, in __init__
+    self._fh = open(filename, 'rb')
+               ^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'app/examples/voice_01.wav'
+
+```
+- RESULT: FAIL

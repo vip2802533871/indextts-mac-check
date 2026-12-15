@@ -9,3 +9,5 @@
 Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
 /dev/disk2s1s1   320Gi    12Gi    96Gi    11%    459k  1.0G    0%   /
 ```
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk2s1s1   320Gi    12Gi    93Gi    12%    459k  974M    0%   /
