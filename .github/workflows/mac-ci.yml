@@ -4,7 +4,6 @@ on:
     branches: [main]
     paths-ignore:
       - 'ci/**'
-      - 'testout/**'
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,7 +14,7 @@ jobs:
     timeout-minutes: 300
     env:
       PYTORCH_ENABLE_MPS_FALLBACK: '1'
-      HF_HUB_ENABLE_HF_TRANSFER: '0'
+      TOKENIZERS_PARALLELISM: 'false'
     steps:
       - uses: actions/checkout@v4
 
@@ -30,8 +29,7 @@ jobs:
             echo "# 环境"
             echo "- arch: $(uname -m)"
             echo "- macOS: $(sw_vers -productVersion) ($(sw_vers -buildVersion))"
-            echo "- CPU:" $(sysctl -n hw.ncpu)
-            echo "- MEM_GB:" $(( $(sysctl -n hw.memsize) / 1073741824 ))
+            echo "- CPU: $(sysctl -n hw.ncpu)  MEM_GB: $(( $(sysctl -n hw.memsize) / 1073741824 ))"
             echo "- 默认 python3: $(python3 -V 2>&1)"
             echo ""; echo '```'; df -h /; echo '```'
           } > ci/00-env.md
@@ -42,7 +40,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Python 版本核对
+      - name: Python 版本
         continue-on-error: true
         run: |
           python -V > ci/01-python.md 2>&1
@@ -50,38 +48,48 @@ jobs:
           cat ci/01-python.md
           git add -A && git commit -m "py [skip ci]" && git push || true
 
+      - name: 拉源码
+        continue-on-error: true
+        run: |
+          git pull --rebase || true
+          if [ ! -d app/.git ]; then git clone --depth 1 https://github.com/index-tts/index-tts.git app 2>&1 | tail -3; fi
+          git add -A && git commit -m "src [skip ci]" && git push || true
+
+      - uses: actions/cache@v4
+        with:
+          path: app/checkpoints_2
+          key: indextts2-ckpt-v2
+
       - name: 安装 PyTorch
         continue-on-error: true
         run: |
-          set -o pipefail
           git pull --rebase || true
           python -m pip install --upgrade pip 2>&1 | tail -2
           python -m pip install --no-cache-dir torch==2.8.0 torchaudio==2.8.0 > ci/10-torch.log 2>&1 || tail -40 ci/10-torch.log
           python -c "import torch;print('# torch',torch.__version__);print('# mps_available',torch.backends.mps.is_available());print('# mps_built',torch.backends.mps.is_built())" > ci/11-mps.md 2>&1 || true
-          cat ci/11-mps.md 2>/dev/null || echo 'torch 安装失败' >> ci/11-mps.md
           git add -A && git commit -m "torch [skip ci]" && git push || true
 
       - name: 安装依赖 requirements-mac.txt
         continue-on-error: true
         run: |
-          set -o pipefail
           git pull --rebase || true
           python -m pip install --no-cache-dir -r requirements-mac.txt > ci/20-deps.log 2>&1 || tail -40 ci/20-deps.log
-          echo "pip exit handled" >> ci/20-deps.log
+          tail -5 ci/20-deps.log > ci/21-deps-tail.md 2>/dev/null || true
           git add -A && git commit -m "deps [skip ci]" && git push || true
 
-      - name: 拉源码并编译检查
+      - name: 源码编译检查
         continue-on-error: true
         run: |
           git pull --rebase || true
-          git clone --depth 1 https://github.com/index-tts/index-tts.git app 2>&1 | tail -3
           {
             echo "# 源码检查"
             python -m py_compile app/webui.py && echo "- webui.py py_compile: OK" || echo "- webui.py py_compile: FAIL"
-            ls app | head -20
+            python -c "import ast;src=open('app/webui.py',encoding='utf-8').read();ast.parse(src);print('- webui.py ast.parse: OK')"
+            echo "- webui.py 含 DownloadButton: $(grep -c 'DownloadButton' app/webui.py)"
+            echo "- webui.py 含 gr.Timer: $(grep -c 'gr.Timer' app/webui.py)"
           } > ci/30-src.md 2>&1
           cat ci/30-src.md
-          git add -A && git commit -m "src [skip ci]" && git push || true
+          git add -A && git commit -m "src-check [skip ci]" && git push || true
 
       - name: 导入测试
         continue-on-error: true
@@ -90,19 +98,35 @@ jobs:
           python test_mac.py import > ci/40-import.md 2>&1 || tail -30 ci/40-import.md
           git add -A && git commit -m "import [skip ci]" && git push || true
 
-      - name: 模型下载与真实推理（尽力而为）
+      - name: 模型下载与真实推理
         continue-on-error: true
         run: |
           git pull --rebase || true
-          df -h / >> ci/00-env.md
-          python test_mac.py infer > ci/50-infer.log 2>&1 || tail -30 ci/50-infer.log
-          if [ -f ci/out.wav ]; then
-            echo "# 推理" > ci/60-infer.md
-            echo "- 产物: ci/out.wav" >> ci/60-infer.md
-            echo "- 大小: $(wc -c < ci/out.wav) 字节" >> ci/60-infer.md
-            echo "- 时长: $(python -c "import soundfile as sf;print(round(sf.info('ci/out.wav').duration,2))" 2>/dev/null) 秒" >> ci/60-infer.md
-          fi
+          python test_mac.py infer > ci/50-infer.log 2>&1 || tail -40 ci/50-infer.log
+          tail -40 ci/50-infer.log >> ci/60-infer.md 2>/dev/null || true
           git add -A -f ci && git commit -m "infer [skip ci]" && git push || true
+
+      - name: WebUI 启动探测
+        continue-on-error: true
+        run: |
+          git pull --rebase || true
+          cd app
+          nohup python webui.py --version 2 --model_dir ./checkpoints_2 --host 127.0.0.1 --port 7860 --fp16 > ../ci/70-webui.log 2>&1 &
+          echo $! > ../ci/webui.pid
+          cd ..
+          ok=0
+          for i in $(seq 1 200); do
+            if curl -s -m 2 -o ci/71-webui.html "http://127.0.0.1:7860/"; then ok=1; echo "- ready after $((i*3))s" >> ci/72-webui.md; break; fi
+            sleep 3
+          done
+          echo "- boot_ok: $ok" >> ci/72-webui.md
+          grep -ao 'Running on local URL[^<]*' ci/70-webui.log >> ci/72-webui.md 2>/dev/null || true
+          echo "- 页面字节: $(wc -c < ci/71-webui.html 2>/dev/null || echo 0)" >> ci/72-webui.md
+          echo "- 页面含 gradio: $(grep -ac 'gradio' ci/71-webui.html 2>/dev/null || echo 0)" >> ci/72-webui.md
+          kill "$(cat ci/webui.pid)" 2>/dev/null || true
+          tail -15 ci/70-webui.log >> ci/72-webui.md 2>/dev/null || true
+          cat ci/72-webui.md
+          git add -A -f ci && git commit -m "webui [skip ci]" && git push || true
 
       - name: 汇总
         if: always()
@@ -112,13 +136,13 @@ jobs:
             echo "# CI 结果汇总"
             echo "- 运行时间(UTC): $(date -u)"
             echo "- 架构: $(uname -m) / macOS $(sw_vers -productVersion)"
-            echo ""; echo '## Python'; cat ci/01-python.md 2>/dev/null || echo 'missing'
-            echo ""; echo '## PyTorch'; cat ci/11-mps.md 2>/dev/null || echo 'missing'
-            echo ""; echo '## 依赖安装'; tail -6 ci/20-deps.log 2>/dev/null || echo 'missing'
-            echo ""; echo '## 源码'; cat ci/30-src.md 2>/dev/null || echo 'missing'
-            echo ""; echo '## 导入测试'; head -60 ci/40-import.md 2>/dev/null || echo 'missing'
-            echo ""; echo '## 推理'; cat ci/60-infer.md 2>/dev/null || echo '尚未完成/失败'
-            echo ""; echo '## 推理日志尾部'; tail -20 ci/50-infer.log 2>/dev/null || true
+            echo ""; echo '## Python'; cat ci/01-python.md 2>/dev/null || echo missing
+            echo ""; echo '## PyTorch'; cat ci/11-mps.md 2>/dev/null || echo missing
+            echo ""; echo '## 依赖'; cat ci/21-deps-tail.md 2>/dev/null || echo missing
+            echo ""; echo '## 源码'; cat ci/30-src.md 2>/dev/null || echo missing
+            echo ""; echo '## 导入'; grep -E 'OK|FAIL|mps' ci/40-import.md 2>/dev/null | head -30 || echo missing
+            echo ""; echo '## 推理'; tail -25 ci/60-infer.md 2>/dev/null || echo missing
+            echo ""; echo '## WebUI'; cat ci/72-webui.md 2>/dev/null || echo missing
           } > ci/99-summary.md
           git add -A -f ci
           git commit -m "summary [skip ci]" || true
