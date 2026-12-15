@@ -20,3 +20,11 @@ CPU 架构 : arm64
 ## 启动器语法检查
 ```
 ```
+
+## 跳目录导入（证明 .pth 生效，与启动器工作目录无关）
+```
+/Users/runner/work/_temp/656a2737-4b9e-4a77-bb92-c9f39919b693.sh: line 8: /Users/runner/work/_temp/IndexTTS2/.venv/bin/python: No such file or directory
+```
+## 启动器语法检查
+```
+```

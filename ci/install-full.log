@@ -1,10 +1,50 @@
++ set -u
++ SELF=$'�\200�\224��\211�\205.command'
++ case "$SELF" in
++ SELF=$'/Users/runner/work/indextts-mac-check/indextts-mac-check/pkg/�\200�\224��\211�\205.command'
++ '[' -L $'/Users/runner/work/indextts-mac-check/indextts-mac-check/pkg/�\200�\224��\211�\205.command' ']'
+++ dirname $'/Users/runner/work/indextts-mac-check/indextts-mac-check/pkg/�\200�\224��\211�\205.command'
++ cd /Users/runner/work/indextts-mac-check/indextts-mac-check/pkg
+++ pwd
++ PKG_DIR=/Users/runner/work/indextts-mac-check/indextts-mac-check/pkg
++ INSTALL_DIR=/Users/runner/work/_temp/IndexTTS2
++ PORT=7860
+++ uname -m
++ ARCH=arm64
++ say 'IndexTTS2 声音克隆 · macOS 安装程序'
++ printf '\n\033[1;36m%s\033[0m\n' 'IndexTTS2 声音克隆 · macOS 安装程序'
 
 [1;36mIndexTTS2 声音克隆 · macOS 安装程序[0m
+++ sw_vers -productName
+++ sw_vers -productVersion
++ echo '系统版本 : macOS 26.7.3'
 系统版本 : macOS 26.7.3
++ echo 'CPU 架构 : arm64'
 CPU 架构 : arm64
++ echo '安装位置 : /Users/runner/work/_temp/IndexTTS2'
 安装位置 : /Users/runner/work/_temp/IndexTTS2
++ echo '（想换位置：在终端里先设置 INDEXTS_HOME 环境变量，再运行本文件）'
 （想换位置：在终端里先设置 INDEXTS_HOME 环境变量，再运行本文件）
+++ df -g /Users/runner
+++ awk 'NR==2 {print $4}'
++ FREE_GB=95
++ '[' -n 95 ']'
++ '[' 95 -lt 20 ']'
++ '[' '!' -d /Users/runner/Desktop ']'
++ mkdir -p /Users/runner/work/_temp/IndexTTS2
++ '[' -d /Users/runner/work/_temp/IndexTTS2/app ']'
++ PY=
++ BUNDLED=/Users/runner/work/indextts-mac-check/indextts-mac-check/pkg/runtime/cpython-arm64.tar.gz
++ '[' -f /Users/runner/work/indextts-mac-check/indextts-mac-check/pkg/runtime/cpython-arm64.tar.gz ']'
++ say '解压随包内置的 Python 3.11 运行时（免安装 Python、免管理员密码）…'
++ printf '\n\033[1;36m%s\033[0m\n' '解压随包内置的 Python 3.11 运行时（免安装 Python、免管理员密码）…'
 
 [1;36m解压随包内置的 Python 3.11 运行时（免安装 Python、免管理员密码）…[0m
++ mkdir -p /Users/runner/work/_temp/IndexTTS2/runtime
++ rm -rf /Users/runner/work/_temp/IndexTTS2/runtime/python
++ tar -xzf /Users/runner/work/indextts-mac-check/indextts-mac-check/pkg/runtime/cpython-arm64.tar.gz -C /Users/runner/work/_temp/IndexTTS2/runtime
++ PY=/Users/runner/work/_temp/IndexTTS2/runtime/python/bin/python3
++ '[' '!' -x /Users/runner/work/_temp/IndexTTS2/runtime/python/bin/python3 ']'
++ '[' -z /Users/runner/work/_temp/IndexTTS2/runtime/python/bin/python3 ']'
++ '[' '!' -x /Users/runner/work/_temp/IndexTTS2/runtime/python/bin/python3 ']'
 一键安装.command: line 100: PY�: unbound variable
-exit=1
