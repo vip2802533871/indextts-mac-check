@@ -1,5 +1,5 @@
 # CI 结果汇总
-- 运行时间(UTC): Tue Dec 15 03:34:59 UTC 2026
+- 运行时间(UTC): Tue Dec 15 04:49:07 UTC 2026
 - 架构: arm64 / macOS 26.7.3
 
 ## Python
@@ -15,7 +15,7 @@ ver 3.11.9 (v3.11.9:de54cf5be3, Apr  2 2024, 07:12:50) [Clang 13.0.0 (clang-1300
 # mps_built True
 
 ## 依赖
-  Stored in directory: /private/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/pip-ephem-wheel-cache-03px3es2/wheels/99/b3/ae/c137ed34d7c385b74ae440b4f008183264ebe466ea0341db09
+  Stored in directory: /private/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/pip-ephem-wheel-cache-e_y2778j/wheels/99/b3/ae/c137ed34d7c385b74ae440b4f008183264ebe466ea0341db09
 Successfully built unidic-lite jieba openai-whisper distance argbind randomname
 Installing collected packages: unidic-lite, pytz, pydub, pure-eval, ptyprocess, jieba, distance, brotli, werkzeug, websockets, wcwidth, urllib3, tzdata, typing-inspection, typeguard, traitlets, tqdm, tomlkit, threadpoolctl, termcolor, tensorboard-data-server, shellingham, sentencepiece, semantic-version, safetensors, ruff, regex, pyyaml, python-multipart, pyphen, pyparsing, pygments, pydantic-core, pycparser, pyahocorasick, psutil, protobuf, proces, platformdirs, pillow, pexpect, parso, packaging, orjson, opentelemetry-api, numpy, narwhals, munch, msgpack, more-itertools, mdurl, markdown2, markdown, llvmlite, kiwisolver, kaldifst, json5, importlib-resources, idna, hf-xet, h11, grpcio, groovy, future, fugashi, fonttools, flatten-dict, ffmpy, executing, einops, docstring-parser, defusedxml, decorator, cython, cycler, cloudpickle, click, charset_normalizer, audioread, asttokens, anyascii, annotated-types, annotated-doc, aiofiles, absl-py, uvicorn, textsearch, tensorboard, stack_data, soxr, scipy, requests, python-dateutil, pydantic, prompt_toolkit, opencv-python, omegaconf, numba, matplotlib-inline, markdown-it-py, lazy_loader, joblib, jedi, jaraco.functools, ipython-pygments-lexers, httpcore, fire, ffmpeg-python, contourpy, cn2an, cffi, argbind, anyio, tiktoken, starlette, soundfile, scikit-learn, rich, randomname, pystoi, pyloudnorm, pooch, pandas, nltk, matplotlib, julius, ipython, inflect, huggingface-hub, httpx, cryptography, contractions, wetext, typer, torch-stoi, tokenizers, textstat, safehttpx, openai-whisper, modelscope-hub, librosa, gradio-client, g2p-en, fastapi, accelerate, transformers, modelscope, gradio, descript-audiotools
 
@@ -54,7 +54,6 @@ Successfully installed absl-py-2.5.1 accelerate-1.16.0 aiofiles-24.1.0 annotated
 - OK   `indextts.infer_v2.IndexTTS2`
 
 ## 推理
-Loading config.json from local directory
 Loading weights from local directory
 Removing weight norm...
 >> bigvgan weights restored from: app/checkpoints_2/hf_cache/bigvgan
@@ -62,28 +61,37 @@ Removing weight norm...
 >> bpe model loaded from: app/checkpoints_2/bpe.model
 >> starting inference...
 Use the specified emotion vector
-  0%|          | 0/25 [00:00<?, ?it/s]  4%|▍         | 1/25 [00:08<03:30,  8.76s/it]  8%|▊         | 2/25 [00:09<01:26,  3.76s/it] 12%|█▏        | 3/25 [00:09<00:47,  2.17s/it] 16%|█▌        | 4/25 [00:09<00:29,  1.43s/it] 20%|██        | 5/25 [00:09<00:20,  1.01s/it] 24%|██▍       | 6/25 [00:10<00:14,  1.29it/s] 28%|██▊       | 7/25 [00:10<00:10,  1.66it/s] 32%|███▏      | 8/25 [00:10<00:08,  2.01it/s] 36%|███▌      | 9/25 [00:10<00:06,  2.33it/s] 40%|████      | 10/25 [00:11<00:05,  2.63it/s] 44%|████▍     | 11/25 [00:11<00:04,  2.85it/s] 48%|████▊     | 12/25 [00:11<00:04,  3.06it/s] 52%|█████▏    | 13/25 [00:12<00:03,  3.22it/s] 56%|█████▌    | 14/25 [00:12<00:03,  3.34it/s] 60%|██████    | 15/25 [00:12<00:02,  3.44it/s] 64%|██████▍   | 16/25 [00:12<00:02,  3.38it/s] 68%|██████▊   | 17/25 [00:13<00:02,  3.59it/s] 72%|███████▏  | 18/25 [00:13<00:01,  3.63it/s] 76%|███████▌  | 19/25 [00:13<00:01,  3.63it/s] 80%|████████  | 20/25 [00:13<00:01,  3.61it/s] 84%|████████▍ | 21/25 [00:14<00:01,  3.65it/s] 88%|████████▊ | 22/25 [00:14<00:00,  3.66it/s] 92%|█████████▏| 23/25 [00:14<00:00,  3.69it/s] 96%|█████████▌| 24/25 [00:15<00:00,  3.65it/s]100%|██████████| 25/25 [00:15<00:00,  3.78it/s]100%|██████████| 25/25 [00:15<00:00,  1.63it/s]
-torch.Size([1, 77312])
->> gpt_gen_time: 821.62 seconds
->> gpt_forward_time: 29.16 seconds
->> s2mel_time: 46.31 seconds
->> bigvgan_time: 7.03 seconds
->> Total inference time: 952.20 seconds
->> Generated audio length: 3.51 seconds
->> RTF: 271.5762
+  0%|          | 0/25 [00:00<?, ?it/s]  4%|▍         | 1/25 [00:08<03:11,  8.00s/it]  8%|▊         | 2/25 [00:08<01:19,  3.47s/it] 12%|█▏        | 3/25 [00:08<00:44,  2.01s/it] 16%|█▌        | 4/25 [00:08<00:27,  1.33s/it] 20%|██        | 5/25 [00:09<00:19,  1.05it/s] 24%|██▍       | 6/25 [00:09<00:13,  1.37it/s] 28%|██▊       | 7/25 [00:09<00:10,  1.71it/s] 32%|███▏      | 8/25 [00:10<00:08,  2.03it/s] 36%|███▌      | 9/25 [00:10<00:06,  2.30it/s] 40%|████      | 10/25 [00:10<00:05,  2.60it/s] 44%|████▍     | 11/25 [00:10<00:05,  2.79it/s] 48%|████▊     | 12/25 [00:11<00:04,  2.96it/s] 52%|█████▏    | 13/25 [00:11<00:03,  3.07it/s] 56%|█████▌    | 14/25 [00:11<00:03,  3.13it/s] 60%|██████    | 15/25 [00:12<00:03,  3.19it/s] 64%|██████▍   | 16/25 [00:12<00:02,  3.22it/s] 68%|██████▊   | 17/25 [00:12<00:02,  3.24it/s] 72%|███████▏  | 18/25 [00:12<00:02,  3.32it/s] 76%|███████▌  | 19/25 [00:13<00:01,  3.32it/s] 80%|████████  | 20/25 [00:13<00:01,  3.35it/s] 84%|████████▍ | 21/25 [00:13<00:01,  3.23it/s] 88%|████████▊ | 22/25 [00:14<00:00,  3.35it/s] 92%|█████████▏| 23/25 [00:14<00:00,  3.30it/s] 96%|█████████▌| 24/25 [00:14<00:00,  3.35it/s]100%|██████████| 25/25 [00:15<00:00,  3.33it/s]100%|██████████| 25/25 [00:15<00:00,  1.66it/s]
+torch.Size([1, 82688])
+>> gpt_gen_time: 2998.28 seconds
+>> gpt_forward_time: 33.30 seconds
+>> s2mel_time: 41.04 seconds
+>> bigvgan_time: 11.01 seconds
+>> Total inference time: 3196.08 seconds
+>> Generated audio length: 3.75 seconds
+>> RTF: 852.2818
+>> remove old wav file: ci/out.wav
 >> wav file saved to: ci/out.wav
 # 真实推理
-- model download: 147s
-- model load: 381s, device=mps, fp16=True
+- model download: skipped (cache hit)
+- model load: 379s, device=mps, fp16=True
 - speaker prompt: ci/ref_voice.aiff (macOS say)
-- inference: 952s for 18 chars, out.wav=151KB, 3.51s audio
-- speed: 271.61x realtime
+- inference: 3196s for 18 chars, out.wav=162KB, 3.75s audio
+- speed: 852.33x realtime
 - RESULT: PASS
 
 ## WebUI
 - ready after 216s
 - boot_ok: 1
 - 页面字节:   176243
+- 页面含 gradio: 9
+GPT2InferenceModel has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+- ready after 300s
+- boot_ok: 1
+- 页面字节:   176251
 - 页面含 gradio: 9
 GPT2InferenceModel has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
   - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
