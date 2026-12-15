@@ -23,7 +23,6 @@ jobs:
           python-version: '3.11'
 
       - name: 组装仿真安装包
-        continue-on-error: true
         run: |
           git config user.name "ci-bot"
           git config user.email "ci@local"
@@ -34,26 +33,34 @@ jobs:
           if [ ! -d app/.git ]; then git clone --depth 1 https://github.com/index-tts/index-tts.git app 2>&1 | tail -2; fi
           mkdir -p pkg/app && rsync -a --exclude .git app/ pkg/app/
           PYREAL=$(python3 -c 'import sys;print(sys.executable)')
-          echo "- 运行时来源: $PYREAL" > ci/80-prep.md
-          ln -sf "$PYREAL" fakert/python/bin/python3
-          ln -sf "$PYREAL" fakert/python/bin/python
-          tar -czf pkg/runtime/cpython-arm64.tar.gz -C fakert python
+          {
+            echo "- 运行时来源: $PYREAL"
+            echo "- 系统 df:"
+            df -g "$HOME"
+          } > ci/80-prep.md
+          cat > fakert/python/bin/python3 <<EOF
+          #!/bin/sh
+          exec "$PYREAL" "\$@"
+          EOF
+          cp fakert/python/bin/python3 fakert/python/bin/python
+          chmod +x fakert/python/bin/python3 fakert/python/bin/python
+          tar -czf pkg/runtime/cpython-arm64.tar.gz -C fakert python 2>&1 | tee -a ci/80-prep.md
+          echo "- tar 退出码: $?" >> ci/80-prep.md
+          echo "- tar 大小: $(wc -c < pkg/runtime/cpython-arm64.tar.gz) 字节" >> ci/80-prep.md
           printf '#!/bin/sh\nexit 0\n' | sudo tee /usr/local/bin/ffmpeg >/dev/null
           sudo chmod +x /usr/local/bin/ffmpeg
-          echo "- 包结构:" >> ci/80-prep.md
-          ls -1 pkg >> ci/80-prep.md
-          du -sh pkg/app >> ci/80-prep.md
           git add -A ci && git commit -m "prep [skip ci]" && git push || true
 
-      - name: 执行一键安装.command（真实运行）
+      - name: 执行一键安装.command（bash -x 追踪）
         continue-on-error: true
         run: |
           git pull --rebase || true
           export INDEXTS_HOME="$RUNNER_TEMP/IndexTTS2"
           cd pkg
-          printf 'n\n\n' | bash "一键安装.command" > "$GITHUB_WORKSPACE/ci/install-full.log" 2>&1 || echo "exit=$?" >> "$GITHUB_WORKSPACE/ci/install-full.log"
+          printf 'n\n\n' | bash -x "一键安装.command" > "$GITHUB_WORKSPACE/ci/install-full.log" 2>&1
+          echo "exit=$?" >> "$GITHUB_WORKSPACE/ci/install-full.log"
           cd "$GITHUB_WORKSPACE"
-          tail -120 ci/install-full.log > ci/80-install.log
+          tail -150 ci/install-full.log > ci/80-install.log
           {
             echo "# 安装器真机执行结果"
             echo "- 时间(UTC): $(date -u)"
@@ -64,13 +71,13 @@ jobs:
             echo "- 启动器: $(ls -l "$INDEXTS_HOME/启动 IndexTTS2.command" 2>/dev/null | head -1 || echo 无)"
             echo "- 关键日志:"
             echo '```'
-            grep -E "IndexTTS2|系统版本|CPU 架构|安装位置|使用 Python|ffmpeg 已就绪|复制程序文件|创建独立运行环境|更新 pip|安装 PyTorch|安装其余依赖|已注册源码路径|自检|桌面|安装完成|好的" ci/install-full.log | head -40
+            grep -aE "IndexTTS2|系统版本|CPU 架构|安装位置|解压|使用 Python|ffmpeg 已就绪|复制程序文件|创建独立运行环境|更新 pip|安装 PyTorch|安装其余依赖|已注册源码路径|自检|桌面|安装完成|好的|exit=" ci/install-full.log | tail -40
             echo '```'
           } > ci/81-install.md
           cat ci/81-install.md
           git add -A -f ci && git commit -m "install [skip ci]" && git push || true
 
-      - name: 安装后跨目录导入验证
+      - name: 安装后跳目录导入验证
         continue-on-error: true
         run: |
           git pull --rebase || true
@@ -78,7 +85,7 @@ jobs:
           cd /tmp
           {
             echo ""
-            echo "## 跨目录导入（证明 .pth 生效，与启动器工作目录无关）"
+            echo "## 跳目录导入（证明 .pth 生效，与启动器工作目录无关）"
             echo '```'
             "$INDEXTS_HOME/.venv/bin/python" -c "import indextts, torch; print('indextts ->', indextts.__file__); print('torch', torch.__version__, 'mps', torch.backends.mps.is_available())" 2>&1 | tail -5
             echo '```'
