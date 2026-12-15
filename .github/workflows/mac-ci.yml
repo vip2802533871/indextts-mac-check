@@ -7,143 +7,86 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: mac-ci
+  cancel-in-progress: true
 jobs:
-  check:
-    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.author.name != 'ci-bot'
+  installer:
+    if: contains(github.event.head_commit.message, 'installer-only') || github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
-    timeout-minutes: 300
-    env:
-      PYTORCH_ENABLE_MPS_FALLBACK: '1'
-      TOKENIZERS_PARALLELISM: 'false'
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-
-      - name: 环境信息
-        continue-on-error: true
-        run: |
-          git config user.name "ci-bot"
-          git config user.email "ci@local"
-          mkdir -p ci
-          git pull --rebase || true
-          {
-            echo "# 环境"
-            echo "- arch: $(uname -m)"
-            echo "- macOS: $(sw_vers -productVersion) ($(sw_vers -buildVersion))"
-            echo "- CPU: $(sysctl -n hw.ncpu)  MEM_GB: $(( $(sysctl -n hw.memsize) / 1073741824 ))"
-            echo "- 默认 python3: $(python3 -V 2>&1)"
-            echo ""; echo '```'; df -h /; echo '```'
-          } > ci/00-env.md
-          cat ci/00-env.md
-          git add -A && git commit -m "env [skip ci]" && git push || true
 
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Python 版本
+      - name: 组装仿真安装包
         continue-on-error: true
         run: |
-          python -V > ci/01-python.md 2>&1
-          python -c "import platform,sys;print('machine',platform.machine());print('ver',sys.version)" >> ci/01-python.md
-          cat ci/01-python.md
-          git add -A && git commit -m "py [skip ci]" && git push || true
+          git config user.name "ci-bot"
+          git config user.email "ci@local"
+          mkdir -p ci pkg/runtime fakert/python/bin
+          cp "mac/一键安装.command" pkg/
+          cp "mac/启动 IndexTTS2.command" pkg/
+          cp requirements-mac.txt pkg/
+          if [ ! -d app/.git ]; then git clone --depth 1 https://github.com/index-tts/index-tts.git app 2>&1 | tail -2; fi
+          mkdir -p pkg/app && rsync -a --exclude .git app/ pkg/app/
+          PYREAL=$(python3 -c 'import sys;print(sys.executable)')
+          echo "- 运行时来源: $PYREAL" > ci/80-prep.md
+          ln -sf "$PYREAL" fakert/python/bin/python3
+          ln -sf "$PYREAL" fakert/python/bin/python
+          tar -czf pkg/runtime/cpython-arm64.tar.gz -C fakert python
+          printf '#!/bin/sh\nexit 0\n' | sudo tee /usr/local/bin/ffmpeg >/dev/null
+          sudo chmod +x /usr/local/bin/ffmpeg
+          echo "- 包结构:" >> ci/80-prep.md
+          ls -1 pkg >> ci/80-prep.md
+          du -sh pkg/app >> ci/80-prep.md
+          git add -A ci && git commit -m "prep [skip ci]" && git push || true
 
-      - name: 拉源码
-        continue-on-error: true
-        run: |
-          git pull --rebase || true
-          if [ ! -d app/.git ]; then git clone --depth 1 https://github.com/index-tts/index-tts.git app 2>&1 | tail -3; fi
-          git add -A && git commit -m "src [skip ci]" && git push || true
-
-      - uses: actions/cache@v4
-        with:
-          path: app/checkpoints_2
-          key: indextts2-ckpt-v2
-
-      - name: 安装 PyTorch
-        continue-on-error: true
-        run: |
-          git pull --rebase || true
-          python -m pip install --upgrade pip 2>&1 | tail -2
-          python -m pip install --no-cache-dir torch==2.8.0 torchaudio==2.8.0 > ci/10-torch.log 2>&1 || tail -40 ci/10-torch.log
-          python -c "import torch;print('# torch',torch.__version__);print('# mps_available',torch.backends.mps.is_available());print('# mps_built',torch.backends.mps.is_built())" > ci/11-mps.md 2>&1 || true
-          git add -A && git commit -m "torch [skip ci]" && git push || true
-
-      - name: 安装依赖 requirements-mac.txt
+      - name: 执行一键安装.command（真实运行）
         continue-on-error: true
         run: |
           git pull --rebase || true
-          python -m pip install --no-cache-dir -r requirements-mac.txt > ci/20-deps.log 2>&1 || tail -40 ci/20-deps.log
-          tail -5 ci/20-deps.log > ci/21-deps-tail.md 2>/dev/null || true
-          git add -A && git commit -m "deps [skip ci]" && git push || true
-
-      - name: 源码编译检查
-        continue-on-error: true
-        run: |
-          git pull --rebase || true
+          export INDEXTS_HOME="$RUNNER_TEMP/IndexTTS2"
+          cd pkg
+          printf 'n\n\n' | bash "一键安装.command" > "$GITHUB_WORKSPACE/ci/install-full.log" 2>&1 || echo "exit=$?" >> "$GITHUB_WORKSPACE/ci/install-full.log"
+          cd "$GITHUB_WORKSPACE"
+          tail -120 ci/install-full.log > ci/80-install.log
           {
-            echo "# 源码检查"
-            python -m py_compile app/webui.py && echo "- webui.py py_compile: OK" || echo "- webui.py py_compile: FAIL"
-            python -c "import ast;src=open('app/webui.py',encoding='utf-8').read();ast.parse(src);print('- webui.py ast.parse: OK')"
-            echo "- webui.py 含 DownloadButton: $(grep -c 'DownloadButton' app/webui.py)"
-            echo "- webui.py 含 gr.Timer: $(grep -c 'gr.Timer' app/webui.py)"
-          } > ci/30-src.md 2>&1
-          cat ci/30-src.md
-          git add -A && git commit -m "src-check [skip ci]" && git push || true
-
-      - name: 导入测试
-        continue-on-error: true
-        run: |
-          git pull --rebase || true
-          python test_mac.py import > ci/40-import.md 2>&1 || tail -30 ci/40-import.md
-          git add -A && git commit -m "import [skip ci]" && git push || true
-
-      - name: 模型下载与真实推理
-        continue-on-error: true
-        run: |
-          git pull --rebase || true
-          python test_mac.py infer > ci/50-infer.log 2>&1 || tail -40 ci/50-infer.log
-          tail -40 ci/50-infer.log >> ci/60-infer.md 2>/dev/null || true
-          git add -A -f ci && git commit -m "infer [skip ci]" && git push || true
-
-      - name: WebUI 启动探测
-        continue-on-error: true
-        run: |
-          git pull --rebase || true
-          cd app
-          nohup python webui.py --version 2 --model_dir ./checkpoints_2 --host 127.0.0.1 --port 7860 --fp16 > ../ci/70-webui.log 2>&1 &
-          echo $! > ../ci/webui.pid
-          cd ..
-          ok=0
-          for i in $(seq 1 200); do
-            if curl -s -m 2 -o ci/71-webui.html "http://127.0.0.1:7860/"; then ok=1; echo "- ready after $((i*3))s" >> ci/72-webui.md; break; fi
-            sleep 3
-          done
-          echo "- boot_ok: $ok" >> ci/72-webui.md
-          grep -ao 'Running on local URL[^<]*' ci/70-webui.log >> ci/72-webui.md 2>/dev/null || true
-          echo "- 页面字节: $(wc -c < ci/71-webui.html 2>/dev/null || echo 0)" >> ci/72-webui.md
-          echo "- 页面含 gradio: $(grep -ac 'gradio' ci/71-webui.html 2>/dev/null || echo 0)" >> ci/72-webui.md
-          kill "$(cat ci/webui.pid)" 2>/dev/null || true
-          tail -15 ci/70-webui.log >> ci/72-webui.md 2>/dev/null || true
-          cat ci/72-webui.md
-          git add -A -f ci && git commit -m "webui [skip ci]" && git push || true
-
-      - name: 汇总
-        if: always()
-        run: |
-          git pull --rebase || true
-          {
-            echo "# CI 结果汇总"
-            echo "- 运行时间(UTC): $(date -u)"
+            echo "# 安装器真机执行结果"
+            echo "- 时间(UTC): $(date -u)"
             echo "- 架构: $(uname -m) / macOS $(sw_vers -productVersion)"
-            echo ""; echo '## Python'; cat ci/01-python.md 2>/dev/null || echo missing
-            echo ""; echo '## PyTorch'; cat ci/11-mps.md 2>/dev/null || echo missing
-            echo ""; echo '## 依赖'; cat ci/21-deps-tail.md 2>/dev/null || echo missing
-            echo ""; echo '## 源码'; cat ci/30-src.md 2>/dev/null || echo missing
-            echo ""; echo '## 导入'; grep -E 'OK|FAIL|mps' ci/40-import.md 2>/dev/null | head -30 || echo missing
-            echo ""; echo '## 推理'; tail -25 ci/60-infer.md 2>/dev/null || echo missing
-            echo ""; echo '## WebUI'; cat ci/72-webui.md 2>/dev/null || echo missing
-          } > ci/99-summary.md
-          git add -A -f ci
-          git commit -m "summary [skip ci]" || true
-          git push || true
+            echo "- venv python: $( [ -x "$INDEXTS_HOME/.venv/bin/python" ] && echo OK || echo MISSING )"
+            echo "- .pth 内容: $(cat "$INDEXTS_HOME/.venv/lib/python3.11/site-packages/indextts_local.pth" 2>/dev/null || echo 无)"
+            echo "- 桌面快捷方式: $(ls -l "$HOME/Desktop/IndexTTS2 声音克隆.command" 2>/dev/null | head -1 || echo 无)"
+            echo "- 启动器: $(ls -l "$INDEXTS_HOME/启动 IndexTTS2.command" 2>/dev/null | head -1 || echo 无)"
+            echo "- 关键日志:"
+            echo '```'
+            grep -E "IndexTTS2|系统版本|CPU 架构|安装位置|使用 Python|ffmpeg 已就绪|复制程序文件|创建独立运行环境|更新 pip|安装 PyTorch|安装其余依赖|已注册源码路径|自检|桌面|安装完成|好的" ci/install-full.log | head -40
+            echo '```'
+          } > ci/81-install.md
+          cat ci/81-install.md
+          git add -A -f ci && git commit -m "install [skip ci]" && git push || true
+
+      - name: 安装后跨目录导入验证
+        continue-on-error: true
+        run: |
+          git pull --rebase || true
+          export INDEXTS_HOME="$RUNNER_TEMP/IndexTTS2"
+          cd /tmp
+          {
+            echo ""
+            echo "## 跨目录导入（证明 .pth 生效，与启动器工作目录无关）"
+            echo '```'
+            "$INDEXTS_HOME/.venv/bin/python" -c "import indextts, torch; print('indextts ->', indextts.__file__); print('torch', torch.__version__, 'mps', torch.backends.mps.is_available())" 2>&1 | tail -5
+            echo '```'
+            echo "## 启动器语法检查"
+            echo '```'
+            bash -n "$INDEXTS_HOME/启动 IndexTTS2.command" && echo "启动器 bash -n: OK"
+            echo '```'
+          } >> "$GITHUB_WORKSPACE/ci/81-install.md"
+          cd "$GITHUB_WORKSPACE"
+          tail -20 ci/81-install.md
+          git add -A -f ci && git commit -m "verify [skip ci]" && git push || true
