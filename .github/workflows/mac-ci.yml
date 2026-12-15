@@ -71,3 +71,60 @@ jobs:
           echo "- 页面字节: $(wc -c < ci/71-webui.html 2>/dev/null || echo 0)" >> ci/72-webui.md
           kill "$(cat ci/webui.pid)" 2>/dev/null || true
           git add -A -f ci && git commit -m "webui [skip ci]" && git push || true
+
+  venv:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'venv-check')
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: venv / .pth / 启动器参数 验证
+        continue-on-error: true
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci@local"
+          mkdir -p ci
+          {
+            echo "# venv / .pth / 启动器 验证"
+            echo "- 时间: $(date -u +%FT%TZ)"
+            echo "- 基础 python: $(python3 -V 2>&1) @ $(python3 -c 'import sys;print(sys.executable)')"
+          } > ci/90-venv.md
+          if python3 -m venv .venv; then echo "- venv 创建: OK" >> ci/90-venv.md; else echo "- venv 创建: FAIL" >> ci/90-venv.md; fi
+          VPY="$PWD/.venv/bin/python"
+          echo "- venv python: $("$VPY" -V 2>&1)" >> ci/90-venv.md
+          "$VPY" -m pip install --upgrade pip setuptools wheel > ci/90-pip.log 2>&1 || tail -5 ci/90-pip.log
+          "$VPY" -m pip install --no-cache-dir torch==2.8.0 torchaudio==2.8.0 > ci/90-torch.log 2>&1 || tail -10 ci/90-torch.log
+          "$VPY" -m pip install --no-cache-dir -r requirements-mac.txt >> ci/90-pip.log 2>&1 || tail -20 ci/90-pip.log
+          { echo "- 依赖安装尾部:"; echo '```'; tail -3 ci/90-pip.log; echo '```'; } >> ci/90-venv.md
+          mkdir -p app
+          SITE=$("$VPY" -c 'import site;print(site.getsitepackages()[0])' 2>/dev/null)
+          printf '%s\n' "$PWD/app" > "$SITE/indextts_local.pth"
+          echo "- .pth 内容: $(cat "$SITE/indextts_local.pth" 2>&1)" >> ci/90-venv.md
+          echo "- 换目录到 /tmp 后导入（验证 .pth 生效）:" >> ci/90-venv.md
+          echo '```' >> ci/90-venv.md
+          ( cd /tmp && "$VPY" -c "import torch,gradio;print('torch',torch.__version__,'mps',torch.backends.mps.is_available());print('gradio',gradio.__version__);import indextts;print('indextts ->',indextts.__file__);from indextts.infer_v2 import IndexTTS2;print('IndexTTS2 OK')" ) >> ci/90-venv.md 2>&1 || true
+          echo '```' >> ci/90-venv.md
+          cat > .venv/bin/python <<'STUB'
+          #!/bin/sh
+          echo "LAUNCHER-EXEC-CWD: $PWD"
+          for a in "$@"; do echo "LAUNCHER-ARG: $a"; done
+          exit 0
+          STUB
+          chmod +x .venv/bin/python
+          cp "mac/启动 IndexTTS2.command" ./启动测试.command
+          chmod +x ./启动测试.command
+          mkdir -p "$HOME/Desktop"
+          rm -f "$HOME/Desktop/IndexTTS2 声音克隆.command"
+          ln -s "$PWD/启动测试.command" "$HOME/Desktop/IndexTTS2 声音克隆.command"
+          echo "- 桌面符号链接: $(ls -l "$HOME/Desktop/IndexTTS2 声音克隆.command")" >> ci/90-venv.md
+          echo "- 通过桌面符号链接启动时的实际行为:" >> ci/90-venv.md
+          echo '```' >> ci/90-venv.md
+          bash "$HOME/Desktop/IndexTTS2 声音克隆.command" < /dev/null >> ci/90-venv.md 2>&1 || true
+          echo "- 期望安装目录: $PWD" >> ci/90-venv.md
+          echo '```' >> ci/90-venv.md
+          git add -A -f ci && git commit -m "venv-check result [skip ci]" && git push || true
