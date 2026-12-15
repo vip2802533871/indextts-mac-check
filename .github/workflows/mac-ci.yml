@@ -11,10 +11,10 @@ concurrency:
   group: mac-ci
   cancel-in-progress: true
 jobs:
-  installer:
-    if: contains(github.event.head_commit.message, 'installer-only') || github.event_name == 'workflow_dispatch'
+  check:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'full-check')
     runs-on: macos-latest
-    timeout-minutes: 90
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
 
@@ -22,78 +22,52 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: 组装仿真安装包
+      - name: 拉源码
         run: |
           git config user.name "ci-bot"
           git config user.email "ci@local"
-          mkdir -p ci pkg/runtime fakert/python/bin
-          cp "mac/一键安装.command" pkg/
-          cp "mac/启动 IndexTTS2.command" pkg/
-          cp requirements-mac.txt pkg/
+          mkdir -p ci
           if [ ! -d app/.git ]; then git clone --depth 1 https://github.com/index-tts/index-tts.git app 2>&1 | tail -2; fi
-          mkdir -p pkg/app && rsync -a --exclude .git app/ pkg/app/
-          PYREAL=$(python3 -c 'import sys;print(sys.executable)')
-          {
-            echo "- 运行时来源: $PYREAL"
-            echo "- 系统 df:"
-            df -g "$HOME"
-          } > ci/80-prep.md
-          cat > fakert/python/bin/python3 <<EOF
-          #!/bin/sh
-          exec "$PYREAL" "\$@"
-          EOF
-          cp fakert/python/bin/python3 fakert/python/bin/python
-          chmod +x fakert/python/bin/python3 fakert/python/bin/python
-          tar -czf pkg/runtime/cpython-arm64.tar.gz -C fakert python 2>&1 | tee -a ci/80-prep.md
-          echo "- tar 退出码: $?" >> ci/80-prep.md
-          echo "- tar 大小: $(wc -c < pkg/runtime/cpython-arm64.tar.gz) 字节" >> ci/80-prep.md
-          printf '#!/bin/sh\nexit 0\n' | sudo tee /usr/local/bin/ffmpeg >/dev/null
-          sudo chmod +x /usr/local/bin/ffmpeg
-          git add -A ci && git commit -m "prep [skip ci]" && git push || true
+          git add -A && git commit -m "src [skip ci]" && git push || true
 
-      - name: 执行一键安装.command（bash -x 追踪）
-        continue-on-error: true
+      - uses: actions/cache@v4
+        with:
+          path: app/checkpoints_2
+          key: indextts2-ckpt-v2
+
+      - name: 安装 torch 与依赖
         run: |
           git pull --rebase || true
-          export INDEXTS_HOME="$RUNNER_TEMP/IndexTTS2"
-          cd pkg
-          printf 'n\n\n' | bash -x "一键安装.command" > "$GITHUB_WORKSPACE/ci/install-full.log" 2>&1
-          echo "exit=$?" >> "$GITHUB_WORKSPACE/ci/install-full.log"
-          cd "$GITHUB_WORKSPACE"
-          tail -150 ci/install-full.log > ci/80-install.log
-          {
-            echo "# 安装器真机执行结果"
-            echo "- 时间(UTC): $(date -u)"
-            echo "- 架构: $(uname -m) / macOS $(sw_vers -productVersion)"
-            echo "- venv python: $( [ -x "$INDEXTS_HOME/.venv/bin/python" ] && echo OK || echo MISSING )"
-            echo "- .pth 内容: $(cat "$INDEXTS_HOME/.venv/lib/python3.11/site-packages/indextts_local.pth" 2>/dev/null || echo 无)"
-            echo "- 桌面快捷方式: $(ls -l "$HOME/Desktop/IndexTTS2 声音克隆.command" 2>/dev/null | head -1 || echo 无)"
-            echo "- 启动器: $(ls -l "$INDEXTS_HOME/启动 IndexTTS2.command" 2>/dev/null | head -1 || echo 无)"
-            echo "- 关键日志:"
-            echo '```'
-            grep -aE "IndexTTS2|系统版本|CPU 架构|安装位置|解压|使用 Python|ffmpeg 已就绪|复制程序文件|创建独立运行环境|更新 pip|安装 PyTorch|安装其余依赖|已注册源码路径|自检|桌面|安装完成|好的|exit=" ci/install-full.log | tail -40
-            echo '```'
-          } > ci/81-install.md
-          cat ci/81-install.md
-          git add -A -f ci && git commit -m "install [skip ci]" && git push || true
+          python -m pip install --no-cache-dir torch==2.8.0 torchaudio==2.8.0 > ci/10-torch.log 2>&1 || tail -20 ci/10-torch.log
+          python -m pip install --no-cache-dir -r requirements-mac.txt > ci/20-deps.log 2>&1 || tail -20 ci/20-deps.log
+          python -c "import torch;print('- torch',torch.__version__);print('- mps_available',torch.backends.mps.is_available())" > ci/11-mps.md 2>&1 || true
+          git add -A && git commit -m "deps [skip ci]" && git push || true
 
-      - name: 安装后跳目录导入验证
-        continue-on-error: true
+      - name: 导入测试
         run: |
           git pull --rebase || true
-          export INDEXTS_HOME="$RUNNER_TEMP/IndexTTS2"
-          cd /tmp
-          {
-            echo ""
-            echo "## 跳目录导入（证明 .pth 生效，与启动器工作目录无关）"
-            echo '```'
-            "$INDEXTS_HOME/.venv/bin/python" -c "import indextts, torch; print('indextts ->', indextts.__file__); print('torch', torch.__version__, 'mps', torch.backends.mps.is_available())" 2>&1 | tail -5
-            echo '```'
-            echo "## 启动器语法检查"
-            echo '```'
-            bash -n "$INDEXTS_HOME/启动 IndexTTS2.command" && echo "启动器 bash -n: OK"
-            echo '```'
-          } >> "$GITHUB_WORKSPACE/ci/81-install.md"
-          cd "$GITHUB_WORKSPACE"
-          tail -20 ci/81-install.md
-          git add -A -f ci && git commit -m "verify [skip ci]" && git push || true
+          python test_mac.py import > ci/40-import.md 2>&1 || tail -20 ci/40-import.md
+          git add -A && git commit -m "import [skip ci]" && git push || true
+
+      - name: 模型下载与真实推理
+        run: |
+          git pull --rebase || true
+          python test_mac.py infer > ci/50-infer.log 2>&1 || tail -30 ci/50-infer.log
+          git add -A -f ci && git commit -m "infer [skip ci]" && git push || true
+
+      - name: WebUI 启动探测
+        run: |
+          git pull --rebase || true
+          cd app
+          nohup python webui.py --version 2 --model_dir ./checkpoints_2 --host 127.0.0.1 --port 7860 --fp16 > ../ci/70-webui.log 2>&1 &
+          echo $! > ../ci/webui.pid
+          cd ..
+          ok=0
+          for i in $(seq 1 200); do
+            if curl -s -m 2 -o ci/71-webui.html "http://127.0.0.1:7860/"; then ok=1; echo "- ready after $((i*3))s" >> ci/72-webui.md; break; fi
+            sleep 3
+          done
+          echo "- boot_ok: $ok" >> ci/72-webui.md
+          echo "- 页面字节: $(wc -c < ci/71-webui.html 2>/dev/null || echo 0)" >> ci/72-webui.md
+          kill "$(cat ci/webui.pid)" 2>/dev/null || true
+          git add -A -f ci && git commit -m "webui [skip ci]" && git push || true
