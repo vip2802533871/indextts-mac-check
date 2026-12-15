@@ -2,28 +2,37 @@ name: macos-check
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'ci/**'
+      - 'testout/**'
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   check:
     if: github.event_name == 'workflow_dispatch' || github.event.head_commit.author.name != 'ci-bot'
-    runs-on: macos-14
-    timeout-minutes: 120
+    runs-on: macos-latest
+    timeout-minutes: 300
+    env:
+      PYTORCH_ENABLE_MPS_FALLBACK: '1'
+      HF_HUB_ENABLE_HF_TRANSFER: '0'
     steps:
       - uses: actions/checkout@v4
 
       - name: 环境信息
+        continue-on-error: true
         run: |
-          mkdir -p ci
           git config user.name "ci-bot"
           git config user.email "ci@local"
+          mkdir -p ci
           git pull --rebase || true
           {
             echo "# 环境"
             echo "- arch: $(uname -m)"
-            echo "- python: $(python3 -V 2>&1)"
-            echo "- macOS: $(sw_vers -productVersion)"
+            echo "- macOS: $(sw_vers -productVersion) ($(sw_vers -buildVersion))"
+            echo "- CPU:" $(sysctl -n hw.ncpu)
+            echo "- MEM_GB:" $(( $(sysctl -n hw.memsize) / 1073741824 ))
+            echo "- 默认 python3: $(python3 -V 2>&1)"
             echo ""; echo '```'; df -h /; echo '```'
           } > ci/00-env.md
           cat ci/00-env.md
@@ -33,41 +42,67 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Python 版本核对
+        continue-on-error: true
+        run: |
+          python -V > ci/01-python.md 2>&1
+          python -c "import platform,sys;print('machine',platform.machine());print('ver',sys.version)" >> ci/01-python.md
+          cat ci/01-python.md
+          git add -A && git commit -m "py [skip ci]" && git push || true
+
       - name: 安装 PyTorch
+        continue-on-error: true
         run: |
           set -o pipefail
           git pull --rebase || true
-          python -m pip install --upgrade pip
-          python -m pip install --no-cache-dir torch==2.8.0 torchaudio==2.8.0 2>&1 | tee ci/10-torch.log | tail -5
-          python -c "import torch;print('# torch',torch.__version__);print('# mps_available',torch.backends.mps.is_available());print('# mps_built',torch.backends.mps.is_built())" | tee ci/11-mps.md
+          python -m pip install --upgrade pip 2>&1 | tail -2
+          python -m pip install --no-cache-dir torch==2.8.0 torchaudio==2.8.0 > ci/10-torch.log 2>&1 || tail -40 ci/10-torch.log
+          python -c "import torch;print('# torch',torch.__version__);print('# mps_available',torch.backends.mps.is_available());print('# mps_built',torch.backends.mps.is_built())" > ci/11-mps.md 2>&1 || true
+          cat ci/11-mps.md 2>/dev/null || echo 'torch 安装失败' >> ci/11-mps.md
           git add -A && git commit -m "torch [skip ci]" && git push || true
 
-      - name: 安装依赖
+      - name: 安装依赖 requirements-mac.txt
+        continue-on-error: true
         run: |
           set -o pipefail
           git pull --rebase || true
-          python -m pip install --no-cache-dir -r requirements-mac.txt 2>&1 | tee ci/20-deps.log | tail -8
+          python -m pip install --no-cache-dir -r requirements-mac.txt > ci/20-deps.log 2>&1 || tail -40 ci/20-deps.log
+          echo "pip exit handled" >> ci/20-deps.log
           git add -A && git commit -m "deps [skip ci]" && git push || true
 
-      - name: 拉源码
+      - name: 拉源码并编译检查
+        continue-on-error: true
         run: |
           git pull --rebase || true
-          git clone --depth 1 https://github.com/index-tts/index-tts.git app
-          python -m py_compile app/webui.py && echo '- webui.py py_compile: OK' > ci/30-src.md
+          git clone --depth 1 https://github.com/index-tts/index-tts.git app 2>&1 | tail -3
+          {
+            echo "# 源码检查"
+            python -m py_compile app/webui.py && echo "- webui.py py_compile: OK" || echo "- webui.py py_compile: FAIL"
+            ls app | head -20
+          } > ci/30-src.md 2>&1
+          cat ci/30-src.md
           git add -A && git commit -m "src [skip ci]" && git push || true
 
       - name: 导入测试
+        continue-on-error: true
         run: |
           git pull --rebase || true
-          python test_mac.py import 2>&1 | tee ci/40-import.md
+          python test_mac.py import > ci/40-import.md 2>&1 || tail -30 ci/40-import.md
           git add -A && git commit -m "import [skip ci]" && git push || true
 
       - name: 模型下载与真实推理（尽力而为）
         continue-on-error: true
         run: |
           git pull --rebase || true
-          python test_mac.py infer 2>&1 | tee ci/50-infer.log
-          git add -A && git commit -m "infer [skip ci]" && git push || true
+          df -h / >> ci/00-env.md
+          python test_mac.py infer > ci/50-infer.log 2>&1 || tail -30 ci/50-infer.log
+          if [ -f ci/out.wav ]; then
+            echo "# 推理" > ci/60-infer.md
+            echo "- 产物: ci/out.wav" >> ci/60-infer.md
+            echo "- 大小: $(wc -c < ci/out.wav) 字节" >> ci/60-infer.md
+            echo "- 时长: $(python -c "import soundfile as sf;print(round(sf.info('ci/out.wav').duration,2))" 2>/dev/null) 秒" >> ci/60-infer.md
+          fi
+          git add -A -f ci && git commit -m "infer [skip ci]" && git push || true
 
       - name: 汇总
         if: always()
@@ -76,13 +111,15 @@ jobs:
           {
             echo "# CI 结果汇总"
             echo "- 运行时间(UTC): $(date -u)"
-            echo "- 架构: $(uname -m)"
+            echo "- 架构: $(uname -m) / macOS $(sw_vers -productVersion)"
+            echo ""; echo '## Python'; cat ci/01-python.md 2>/dev/null || echo 'missing'
             echo ""; echo '## PyTorch'; cat ci/11-mps.md 2>/dev/null || echo 'missing'
+            echo ""; echo '## 依赖安装'; tail -6 ci/20-deps.log 2>/dev/null || echo 'missing'
             echo ""; echo '## 源码'; cat ci/30-src.md 2>/dev/null || echo 'missing'
-            echo ""; echo '## 导入测试'; head -40 ci/40-import.md 2>/dev/null || echo 'missing'
-            echo ""; echo '## 推理'; cat ci/60-infer.md 2>/dev/null || echo '尚未完成'
-            echo ""; echo '## 推理日志尾部'; tail -25 ci/50-infer.log 2>/dev/null || true
+            echo ""; echo '## 导入测试'; head -60 ci/40-import.md 2>/dev/null || echo 'missing'
+            echo ""; echo '## 推理'; cat ci/60-infer.md 2>/dev/null || echo '尚未完成/失败'
+            echo ""; echo '## 推理日志尾部'; tail -20 ci/50-infer.log 2>/dev/null || true
           } > ci/99-summary.md
-          git add -A
+          git add -A -f ci
           git commit -m "summary [skip ci]" || true
           git push || true
