@@ -1,0 +1,19 @@
+name: t2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/t2.yml']
+  workflow_dispatch:
+jobs:
+  m15:
+    runs-on: macos-15
+    steps:
+      - run: echo hi && uname -m && sw_vers
+  m15i:
+    runs-on: macos-15-intel
+    steps:
+      - run: echo hi && uname -m
+  mlat:
+    runs-on: macos-latest
+    steps:
+      - run: echo hi && uname -m && sw_vers
