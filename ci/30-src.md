@@ -1,21 +1,5 @@
 # 源码检查
 - webui.py py_compile: OK
-__pycache__
-archive
-assets
-backends
-checkpoints
-cli_tests
-DISCLAIMER
-docs
-examples
-indextts
-LICENSE
-LICENSE_ZH.txt
-MANIFEST.in
-pyproject.toml
-README.md
-tests
-tools
-uv.lock
-webui.py
+- webui.py ast.parse: OK
+- webui.py 含 DownloadButton: 0
+- webui.py 含 gr.Timer: 0
