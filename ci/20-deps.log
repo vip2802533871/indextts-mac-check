@@ -14,7 +14,7 @@ Collecting fugashi>=1.2.0 (from -r requirements-mac.txt (line 7))
   Downloading fugashi-1.5.2-cp311-cp311-macosx_11_0_arm64.whl.metadata (7.3 kB)
 Collecting unidic-lite>=1.0.0 (from -r requirements-mac.txt (line 8))
   Downloading unidic-lite-1.0.8.tar.gz (47.4 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.4/47.4 MB 94.3 MB/s  0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.4/47.4 MB 73.8 MB/s  0:00:00
   Installing build dependencies: started
   Installing build dependencies: finished with status 'done'
   Getting requirements to build wheel: started
@@ -25,7 +25,7 @@ Collecting g2p-en>=2.1.0 (from -r requirements-mac.txt (line 9))
   Downloading g2p_en-2.1.0-py3-none-any.whl.metadata (4.5 kB)
 Collecting jieba>=0.42.1 (from -r requirements-mac.txt (line 10))
   Downloading jieba-0.42.1.tar.gz (19.2 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 19.2/19.2 MB 174.5 MB/s  0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 19.2/19.2 MB 97.0 MB/s  0:00:00
   Installing build dependencies: started
   Installing build dependencies: finished with status 'done'
   Getting requirements to build wheel: started
@@ -70,7 +70,7 @@ Collecting tqdm>=4.67.1 (from -r requirements-mac.txt (line 28))
   Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
 Collecting openai-whisper>=20231117 (from -r requirements-mac.txt (line 29))
   Downloading openai_whisper-20250625.tar.gz (803 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 803.2/803.2 kB 383.5 MB/s  0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 803.2/803.2 kB 109.3 MB/s  0:00:00
   Installing build dependencies: started
   Installing build dependencies: finished with status 'done'
   Getting requirements to build wheel: started
@@ -364,18 +364,18 @@ Collecting termcolor (from fire->randomname->descript-audiotools==0.7.2->-r requ
   Downloading termcolor-3.4.0-py3-none-any.whl.metadata (8.1 kB)
 Downloading descript_audiotools-0.7.2-py2.py3-none-any.whl (106 kB)
 Downloading tokenizers-0.21.0-cp39-abi3-macosx_11_0_arm64.whl (2.6 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.6/2.6 MB 116.6 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.6/2.6 MB 132.9 MB/s  0:00:00
 Downloading transformers-4.52.1-py3-none-any.whl (10.5 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.5/10.5 MB 192.4 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.5/10.5 MB 59.2 MB/s  0:00:00
 Downloading gradio-5.45.0-py3-none-any.whl (60.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.4/60.4 MB 157.3 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.4/60.4 MB 71.4 MB/s  0:00:00
 Downloading gradio_client-1.13.0-py3-none-any.whl (325 kB)
 Downloading numpy-2.2.6-cp311-cp311-macosx_14_0_arm64.whl (5.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.4/5.4 MB 158.9 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.4/5.4 MB 131.0 MB/s  0:00:00
 Downloading opencv_python-4.14.0.94-cp37-abi3-macosx_13_0_arm64.whl (46.5 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.5/46.5 MB 113.8 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.5/46.5 MB 88.0 MB/s  0:00:00
 Downloading pandas-2.3.3-cp311-cp311-macosx_11_0_arm64.whl (10.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.8/10.8 MB 108.3 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.8/10.8 MB 137.0 MB/s  0:00:00
 Downloading aiofiles-24.1.0-py3-none-any.whl (15 kB)
 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
 Downloading fastapi-0.163.2-py3-none-any.whl (154 kB)
@@ -383,16 +383,16 @@ Downloading groovy-0.1.2-py3-none-any.whl (14 kB)
 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
 Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 309.3 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 149.3 MB/s  0:00:00
 Downloading hf_xet-1.8.2-cp38-abi3-macosx_11_0_arm64.whl (3.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 239.9 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 104.3 MB/s  0:00:00
 Downloading orjson-3.13.0-cp311-cp311-macosx_15_0_arm64.whl (123 kB)
 Downloading pillow-11.3.0-cp311-cp311-macosx_11_0_arm64.whl (4.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 145.4 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 121.6 MB/s  0:00:00
 Downloading protobuf-3.19.6-py2.py3-none-any.whl (162 kB)
 Downloading pydantic-2.11.10-py3-none-any.whl (444 kB)
 Downloading pydantic_core-2.33.2-cp311-cp311-macosx_11_0_arm64.whl (1.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 167.7 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 80.2 MB/s  0:00:00
 Downloading pyyaml-6.0.5-cp311-cp311-macosx_11_0_arm64.whl (181 kB)
 Downloading safehttpx-0.1.8-py3-none-any.whl (11 kB)
 Downloading semantic_version-2.10.0-py2.py3-none-any.whl (15 kB)
@@ -403,29 +403,29 @@ Downloading websockets-15.0.1-cp311-cp311-macosx_11_0_arm64.whl (173 kB)
 Downloading accelerate-1.16.0-py3-none-any.whl (389 kB)
 Downloading cn2an-0.5.24-py3-none-any.whl (227 kB)
 Downloading cython-3.3.2-cp311-cp311-macosx_11_0_arm64.whl (3.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 28.9 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 106.8 MB/s  0:00:00
 Downloading einops-0.8.2-py3-none-any.whl (65 kB)
 Downloading ffmpeg_python-0.2.0-py3-none-any.whl (25 kB)
 Downloading fugashi-1.5.2-cp311-cp311-macosx_11_0_arm64.whl (454 kB)
 Downloading g2p_en-2.1.0-py3-none-any.whl (3.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 76.3 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 314.7 MB/s  0:00:00
 Downloading json5-0.17.3-py3-none-any.whl (34 kB)
 Downloading librosa-0.11.0-py3-none-any.whl (260 kB)
 Downloading matplotlib-3.11.2-cp311-cp311-macosx_11_0_arm64.whl (9.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 140.5 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 109.3 MB/s  0:00:00
 Downloading modelscope-1.40.3-py3-none-any.whl (6.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.1/6.1 MB 192.4 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.1/6.1 MB 128.5 MB/s  0:00:00
 Downloading munch-4.0.0-py2.py3-none-any.whl (9.9 kB)
 Downloading numba-0.68.1-cp311-cp311-macosx_12_0_arm64.whl (2.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 230.2 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 128.9 MB/s  0:00:00
 Downloading llvmlite-0.50.0-cp311-cp311-macosx_12_0_arm64.whl (40.5 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.5/40.5 MB 93.6 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.5/40.5 MB 123.2 MB/s  0:00:00
 Downloading omegaconf-2.4.0-py3-none-any.whl (254 kB)
 Downloading safetensors-0.8.0-cp310-abi3-macosx_11_0_arm64.whl (484 kB)
 Downloading sentencepiece-0.2.3-cp311-cp311-macosx_11_0_arm64.whl (1.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 346.2 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 61.6 MB/s  0:00:00
 Downloading tensorboard-2.20.0-py3-none-any.whl (5.5 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 157.9 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 59.6 MB/s  0:00:00
 Downloading tensorboard_data_server-0.7.2-py3-none-any.whl (2.4 kB)
 Downloading textstat-0.7.13-py3-none-any.whl (177 kB)
 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
@@ -434,20 +434,20 @@ Downloading idna-3.22-py3-none-any.whl (70 kB)
 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
 Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
 Downloading wetext-0.2.1-py3-none-any.whl (34.6 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.6/34.6 MB 127.9 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.6/34.6 MB 108.9 MB/s  0:00:00
 Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
 Downloading audioread-3.1.0-py3-none-any.whl (23 kB)
 Downloading brotli-1.2.1-cp311-cp311-macosx_10_9_universal2.whl (863 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 863.2/863.2 kB 369.0 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 863.2/863.2 kB 817.3 MB/s  0:00:00
 Downloading contourpy-1.3.3-cp311-cp311-macosx_11_0_arm64.whl (270 kB)
 Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
 Downloading decorator-5.3.2-py3-none-any.whl (11 kB)
 Downloading fonttools-4.69.1-cp311-cp311-macosx_10_9_universal2.whl (3.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 413.1 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 65.8 MB/s  0:00:00
 Downloading grpcio-1.86.1-cp311-cp311-macosx_11_0_universal2.whl (12.6 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.6/12.6 MB 90.8 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.6/12.6 MB 84.5 MB/s  0:00:00
 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
 Downloading inflect-7.6.0-py3-none-any.whl (37 kB)
 Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
@@ -457,12 +457,12 @@ Downloading lazy_loader-0.6-py3-none-any.whl (8.8 kB)
 Downloading markdown-3.11.4-py3-none-any.whl (119 kB)
 Downloading modelscope_hub-0.7.3-py3-none-any.whl (315 kB)
 Downloading cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl (4.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 132.5 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 97.5 MB/s  0:00:00
 Downloading cffi-2.1.1-cp311-cp311-macosx_11_0_arm64.whl (184 kB)
 Downloading more_itertools-11.2.1-py3-none-any.whl (74 kB)
 Downloading msgpack-1.2.4-cp311-cp311-macosx_11_0_arm64.whl (90 kB)
 Downloading nltk-3.10.4-py3-none-any.whl (1.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 289.2 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 151.4 MB/s  0:00:00
 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
 Downloading packaging-26.4-py3-none-any.whl (140 kB)
 Downloading pooch-1.9.0-py3-none-any.whl (67 kB)
@@ -475,19 +475,19 @@ Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
 Downloading regex-2026.12.10-cp311-cp311-macosx_11_0_arm64.whl (299 kB)
 Downloading rich-15.0.0-py3-none-any.whl (310 kB)
 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 201.7 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 114.4 MB/s  0:00:00
 Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
 Downloading ruff-0.17.7-py3-none-macosx_11_0_arm64.whl (9.6 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.6/9.6 MB 163.0 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.6/9.6 MB 109.6 MB/s  0:00:00
 Downloading scikit_learn-1.9.1-cp311-cp311-macosx_12_0_arm64.whl (8.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.3/8.3 MB 208.5 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.3/8.3 MB 141.2 MB/s  0:00:00
 Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
 Downloading scipy-1.17.1-cp311-cp311-macosx_14_0_arm64.whl (20.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.3/20.3 MB 153.7 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.3/20.3 MB 168.8 MB/s  0:00:00
 Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
 Downloading soundfile-0.14.0-py2.py3-none-macosx_11_0_arm64.whl (1.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 230.2 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 164.0 MB/s  0:00:00
 Downloading soxr-1.2.0-cp311-cp311-macosx_11_0_arm64.whl (176 kB)
 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
 Downloading typeguard-4.7.0-py3-none-any.whl (38 kB)
@@ -506,11 +506,11 @@ Downloading flatten_dict-0.6.0-py3-none-any.whl (11 kB)
 Downloading future-1.0.0-py3-none-any.whl (491 kB)
 Downloading importlib_resources-7.1.0-py3-none-any.whl (37 kB)
 Downloading ipython-9.19.1-py3-none-any.whl (649 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 649.9/649.9 kB 205.6 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 649.9/649.9 kB 80.0 MB/s  0:00:00
 Downloading prompt_toolkit-3.0.53-py3-none-any.whl (392 kB)
 Downloading ipython_pygments_lexers-1.2.0-py3-none-any.whl (8.7 kB)
 Downloading jedi-0.20.2-py2.py3-none-any.whl (4.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 199.2 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 140.1 MB/s  0:00:00
 Downloading parso-0.8.8-py2.py3-none-any.whl (107 kB)
 Downloading matplotlib_inline-0.2.2-py3-none-any.whl (9.5 kB)
 Downloading pexpect-4.9.0-py2.py3-none-any.whl (63 kB)
@@ -521,11 +521,11 @@ Downloading asttokens-3.0.2-py3-none-any.whl (28 kB)
 Downloading executing-2.3.0-py3-none-any.whl (29 kB)
 Downloading traitlets-5.16.1-py3-none-any.whl (86 kB)
 Downloading wcwidth-0.9.6-cp310-abi3-macosx_11_0_arm64.whl (643 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 643.3/643.3 kB 372.7 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 643.3/643.3 kB 79.4 MB/s  0:00:00
 Downloading jaraco_functools-4.6.0-py3-none-any.whl (11 kB)
 Downloading julius-0.2.8-py3-none-any.whl (21 kB)
 Downloading kaldifst-1.9.2-cp311-cp311-macosx_11_0_arm64.whl (1.2 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 211.0 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 114.3 MB/s  0:00:00
 Downloading markdown2-2.5.6-py3-none-any.whl (59 kB)
 Downloading pure_eval-0.2.4-py3-none-any.whl (11 kB)
 Downloading pyahocorasick-2.3.1-cp311-cp311-macosx_11_0_arm64.whl (33 kB)
@@ -533,38 +533,38 @@ Downloading pycparser-3.12-py3-none-any.whl (62 kB)
 Downloading pydub-0.25.1-py2.py3-none-any.whl (32 kB)
 Downloading pyloudnorm-0.2.0-py3-none-any.whl (10 kB)
 Downloading pyphen-0.19.0-py3-none-any.whl (2.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 181.8 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 342.0 MB/s  0:00:00
 Downloading pystoi-0.4.1-py2.py3-none-any.whl (8.2 kB)
 Downloading fire-0.7.1-py3-none-any.whl (115 kB)
 Downloading termcolor-3.4.0-py3-none-any.whl (11 kB)
 Downloading tiktoken-0.14.0-cp311-cp311-macosx_11_0_arm64.whl (1.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 337.4 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 773.8 MB/s  0:00:00
 Downloading torch_stoi-0.2.3-py3-none-any.whl (8.1 kB)
 Building wheels for collected packages: unidic-lite, jieba, openai-whisper, distance, argbind, randomname
   Building wheel for unidic-lite (pyproject.toml): started
   Building wheel for unidic-lite (pyproject.toml): finished with status 'done'
-  Created wheel for unidic-lite: filename=unidic_lite-1.0.8-py3-none-any.whl size=47658911 sha256=cb4176f2feba1f79fd028fedce105f8e2acd2ceb349c3fca30388f8d845e3eea
-  Stored in directory: /private/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/pip-ephem-wheel-cache-03px3es2/wheels/b7/fd/e9/ea4459b868e6d2902e8d80e82dbacb6203e05b3b3a58c64966
+  Created wheel for unidic-lite: filename=unidic_lite-1.0.8-py3-none-any.whl size=47658911 sha256=b52b7d74f740654efad6524be5f32dfb9f135bf3f59e1e4d6a6765f82fc98706
+  Stored in directory: /private/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/pip-ephem-wheel-cache-e_y2778j/wheels/b7/fd/e9/ea4459b868e6d2902e8d80e82dbacb6203e05b3b3a58c64966
   Building wheel for jieba (pyproject.toml): started
   Building wheel for jieba (pyproject.toml): finished with status 'done'
-  Created wheel for jieba: filename=jieba-0.42.1-py3-none-any.whl size=19314509 sha256=8a8d7066bb97f028b39bc0bb9a7427ea36de5e86eb3e2f718eefce3700e1704f
-  Stored in directory: /private/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/pip-ephem-wheel-cache-03px3es2/wheels/ac/60/cf/538a1f183409caf1fc136b5d2c2dee329001ef6da2c5084bef
+  Created wheel for jieba: filename=jieba-0.42.1-py3-none-any.whl size=19314509 sha256=4759bf82c4052f7341194a50b23eeecb4247b65a7232e7d411e8dfd462764a94
+  Stored in directory: /private/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/pip-ephem-wheel-cache-e_y2778j/wheels/ac/60/cf/538a1f183409caf1fc136b5d2c2dee329001ef6da2c5084bef
   Building wheel for openai-whisper (pyproject.toml): started
   Building wheel for openai-whisper (pyproject.toml): finished with status 'done'
-  Created wheel for openai-whisper: filename=openai_whisper-20250625-py3-none-any.whl size=803979 sha256=49896618fccd0fc6f40b8eae926394edc2442e6635b3fc02db011ad6c1081b1f
-  Stored in directory: /private/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/pip-ephem-wheel-cache-03px3es2/wheels/32/d2/9a/801b5cc5b2a1af2e280089b71c326711a682fc1d50ea29d0ed
+  Created wheel for openai-whisper: filename=openai_whisper-20250625-py3-none-any.whl size=803979 sha256=5e8fa7d280348d2932d13e9f64f06a737094cb040a4c52a2845e03ecdd335c74
+  Stored in directory: /private/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/pip-ephem-wheel-cache-e_y2778j/wheels/32/d2/9a/801b5cc5b2a1af2e280089b71c326711a682fc1d50ea29d0ed
   Building wheel for distance (pyproject.toml): started
   Building wheel for distance (pyproject.toml): finished with status 'done'
-  Created wheel for distance: filename=distance-0.1.3-py3-none-any.whl size=16321 sha256=ee636568a2be257f9910c8c0c791c460b4531031c9194c1bc23a2bc97a6bd7de
-  Stored in directory: /private/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/pip-ephem-wheel-cache-03px3es2/wheels/fb/cd/9c/3ab5d666e3bcacc58900b10959edd3816cc9557c7337986322
+  Created wheel for distance: filename=distance-0.1.3-py3-none-any.whl size=16321 sha256=a071117bf153499fcd0a70d5212ec09fbb6263a22285029a4dd522d017cc8edc
+  Stored in directory: /private/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/pip-ephem-wheel-cache-e_y2778j/wheels/fb/cd/9c/3ab5d666e3bcacc58900b10959edd3816cc9557c7337986322
   Building wheel for argbind (pyproject.toml): started
   Building wheel for argbind (pyproject.toml): finished with status 'done'
-  Created wheel for argbind: filename=argbind-0.3.9-py2.py3-none-any.whl size=11817 sha256=392f0e4565c5c57aac3e4819e35e5f94d9b8f239c9900355d0d9a684adc84b03
-  Stored in directory: /private/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/pip-ephem-wheel-cache-03px3es2/wheels/36/3a/34/e858fa3cf5f8c33a040734efcc17e95cb5cfd99c256a7fcecf
+  Created wheel for argbind: filename=argbind-0.3.9-py2.py3-none-any.whl size=11817 sha256=39d169e8804c9b996fc5678a1835e40fc9f11aafe7f62bc636622fb2ce51ef28
+  Stored in directory: /private/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/pip-ephem-wheel-cache-e_y2778j/wheels/36/3a/34/e858fa3cf5f8c33a040734efcc17e95cb5cfd99c256a7fcecf
   Building wheel for randomname (pyproject.toml): started
   Building wheel for randomname (pyproject.toml): finished with status 'done'
-  Created wheel for randomname: filename=randomname-0.2.1-py3-none-any.whl size=89288 sha256=b954a85d25e3415a7700fbea81c6938ab64aadf680c6642540ee16918fb65856
-  Stored in directory: /private/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/pip-ephem-wheel-cache-03px3es2/wheels/99/b3/ae/c137ed34d7c385b74ae440b4f008183264ebe466ea0341db09
+  Created wheel for randomname: filename=randomname-0.2.1-py3-none-any.whl size=89288 sha256=f40a1ccc806c673960ac9aa03ea2e7d81fdecd2bf92cb0f021eb5117d1121f9e
+  Stored in directory: /private/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/pip-ephem-wheel-cache-e_y2778j/wheels/99/b3/ae/c137ed34d7c385b74ae440b4f008183264ebe466ea0341db09
 Successfully built unidic-lite jieba openai-whisper distance argbind randomname
 Installing collected packages: unidic-lite, pytz, pydub, pure-eval, ptyprocess, jieba, distance, brotli, werkzeug, websockets, wcwidth, urllib3, tzdata, typing-inspection, typeguard, traitlets, tqdm, tomlkit, threadpoolctl, termcolor, tensorboard-data-server, shellingham, sentencepiece, semantic-version, safetensors, ruff, regex, pyyaml, python-multipart, pyphen, pyparsing, pygments, pydantic-core, pycparser, pyahocorasick, psutil, protobuf, proces, platformdirs, pillow, pexpect, parso, packaging, orjson, opentelemetry-api, numpy, narwhals, munch, msgpack, more-itertools, mdurl, markdown2, markdown, llvmlite, kiwisolver, kaldifst, json5, importlib-resources, idna, hf-xet, h11, grpcio, groovy, future, fugashi, fonttools, flatten-dict, ffmpy, executing, einops, docstring-parser, defusedxml, decorator, cython, cycler, cloudpickle, click, charset_normalizer, audioread, asttokens, anyascii, annotated-types, annotated-doc, aiofiles, absl-py, uvicorn, textsearch, tensorboard, stack_data, soxr, scipy, requests, python-dateutil, pydantic, prompt_toolkit, opencv-python, omegaconf, numba, matplotlib-inline, markdown-it-py, lazy_loader, joblib, jedi, jaraco.functools, ipython-pygments-lexers, httpcore, fire, ffmpeg-python, contourpy, cn2an, cffi, argbind, anyio, tiktoken, starlette, soundfile, scikit-learn, rich, randomname, pystoi, pyloudnorm, pooch, pandas, nltk, matplotlib, julius, ipython, inflect, huggingface-hub, httpx, cryptography, contractions, wetext, typer, torch-stoi, tokenizers, textstat, safehttpx, openai-whisper, modelscope-hub, librosa, gradio-client, g2p-en, fastapi, accelerate, transformers, modelscope, gradio, descript-audiotools
 
