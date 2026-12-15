@@ -12,3 +12,11 @@
 CPU 架构 : arm64
 安装位置 : /Users/runner/work/_temp/IndexTTS2
 ```
+
+## 跨目录导入（证明 .pth 生效，与启动器工作目录无关）
+```
+/Users/runner/work/_temp/ed04e214-d786-4534-919e-bda0c3439b19.sh: line 8: /Users/runner/work/_temp/IndexTTS2/.venv/bin/python: No such file or directory
+```
+## 启动器语法检查
+```
+```
